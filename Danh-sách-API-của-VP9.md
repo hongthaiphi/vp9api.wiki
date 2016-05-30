@@ -66,3 +66,26 @@ Tùy vào cấu hình của đầu thu và người quản trị config thông t
 
 ##5.2 Response result
     1
+
+#6. Insert server vào site ROOT (site_id=1)
+
+##6.1 Request URL
+    http://cp.cam9.tv:3000/camera?action=insertServer&device_id_server=10.10.98.983&siteId=12&hostname=ngon
+
+##6.2 Response result
+    "{\"error\":\"16\",\"message\":\"Đã tồn tại dinh danh may chu: 10.10.98.983\"}"
+
+#7. Cập nhật phiên bản cho module
+Cập nhật phiên bản các module cho các server của khách hàng, các quá trinh đều chạy tự động.
+Client sẽ gửi thông tin địa chỉ mac của server lên cho API. API sẽ trả về thông tin các phiên bản mới nhất đã được cấu hình trên cms.
+
+##7.1 Request URL
+    http://cp.cam9.tv:3000/module?action=get_latest_version&device_id_server=00:26:2d:4a:2a:d4
+
+##7.2 Response result
+    2;"Update_server_status;"dùng để check server on hay off";1.4.1;1464324363;http://cp.cam9.tv/module/Update_server_status/1.4.1.sh 
+    1;"Update_server_module;"dùng để chạy update các phiên bản mới";1.2.4;1464567324;module_upload/1/1.2.4.ppt
+
+Các bản ghi phân tách bằng dấu xuống dòng "\n". Dữ liệu trong các bản ghi cách nhau bằng dấu hai chấm (;). Thông tin trả về gồm:
+
+    module_id;Tên module;Mô tả;version;lastupdate;path_file2
