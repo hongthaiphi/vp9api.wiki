@@ -25,3 +25,20 @@ Chuỗi JSON kết quả thực hiện
 ##Response result
 
     Bullet camera 1M:Camera STIP7016H-1M:1280×720;Bullet camera 1M:Camera STIP1029E-2M:1920x1080;Dome camera 1M:Camera STIP758H-1M:1280x720;Dome camera 2M:Camera STIP758M-2.2M:1920x1080;Bullet camera 5M:STIP129M-5M:1280×720;Bullet camera 5M:STIP121M-5M:1280×720;
+
+###Mô tả kết quả
+
+Dấu chấm phẩy (;) phân cách các loại camera, dấu hai chấm (:) phân cách các giá trị trong dữ liệu camera.
+1. Dữ liệu đầu tiên là tên của loại camera
+2. Dữ liệu thứ hai là mã của camera
+3. Dữ liệu thứ ba là độ phân giải tối đa
+
+#Tìm tất cả các camera thuộc server
+Client sẽ gửi lên một địa chỉ mac của server, API sẽ trả về tất cả các camera thuộc server đó. Trường hợp này sử dụng khi reset đầu thu.
+
+##Request URL
+    http://cp.cam9.tv:3000/camera?action=get_all_camera_from_server&device_id_server=be:9f:a8:cd:c6:d8
+
+##Response result
+    1010146;10.10.14.6;rtsp://10.10.14.6:554/user=admin&password=&channel=1&stream=1.sdp?;rtsp://10.10.14.6:554/user=admin&password=&channel=1&stream=0.sdp?;1280x720 
+    1010148;10.10.14.8;rtsp://10.10.14.8:554/user=admin&password=&channel=1&stream=1.sdp?;rtsp://10.10.14.8:554/user=admin&password=&channel=1&stream=0.sdp?;1920x1080
