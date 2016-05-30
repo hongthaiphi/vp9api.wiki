@@ -42,3 +42,27 @@ Client sẽ gửi lên một địa chỉ mac của server, API sẽ trả về 
 ##Response result
     1010146;10.10.14.6;rtsp://10.10.14.6:554/user=admin&password=&channel=1&stream=1.sdp?;rtsp://10.10.14.6:554/user=admin&password=&channel=1&stream=0.sdp?;1280x720 
     1010148;10.10.14.8;rtsp://10.10.14.8:554/user=admin&password=&channel=1&stream=1.sdp?;rtsp://10.10.14.8:554/user=admin&password=&channel=1&stream=0.sdp?;1920x1080
+
+Mỗi bản ghi cách nhau bởi kí tự xuống dòng "\n", mỗi trường dữ liệu trong bản ghi cách nhau bởi dấu chấm phẩy (;)
+
+#Cập nhật khi có camera mới gắn vào server
+
+Khi client có một camera mới cắm vào server, server sẽ phát hiện ra IP camera và gửi thông tin lên cho API để cập nhật vào CSLD để quản lý.
+
+##Request URL
+    http://cp.cam9.tv:3000/camera?action=update_ip_camera&device_id_server=002170568e92&ip=ip_addr1;ip_addr2&device_id_camera=mac-addr1;mac_addrr2
+
+##Response result
+    Tren server khong ton tai camera=mac-addr1
+    Tren server khong ton tai camera=mac_addrr2
+Server trả về kết quả insert với mỗi địa chỉ mac gửi lên.
+
+#Số camera chịu tải tối đa của server
+
+Tùy vào cấu hình của đầu thu và người quản trị config thông tin xem đầu thu đó có thể chịu tải được bao nhiêu camera trên cms, khi client request lấy số lượng max camera của đầu thu đó, API trả về số lượng camera mà đầu thu đó có thể chịu tải.
+
+##Request URL
+    http://cp.cam9.tv:3000/camera?action=get_max_camera&device_id_server=be:9f:a8:cd:c6:d8
+
+##Response result
+    1
