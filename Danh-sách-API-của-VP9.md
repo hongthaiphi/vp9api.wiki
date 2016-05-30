@@ -89,3 +89,21 @@ Client sẽ gửi thông tin địa chỉ mac của server lên cho API. API s�
 Các bản ghi phân tách bằng dấu xuống dòng "\n". Dữ liệu trong các bản ghi cách nhau bằng dấu hai chấm (;). Thông tin trả về gồm:
 
     module_id;Tên module;Mô tả;version;lastupdate;path_file2
+
+#8. Update server module
+
+##8.1 Request URL
+    http://cp.cam9.tv:3000/module?action=get_module&device_id_server=00:26:2d:4a:2a:d4
+
+##8.2 Response result
+    1.2.4;module_upload/1/1.2.4.ppt
+
+#9. API trả về thông tin phiên bản của các Modules
+
+Trả về danh sách các module có phiên bản mới hơn phiên bản của module hiện tại đang chạy trên server
+
+##9.1 Request URL
+    http://cp.cam9.tv:3000/module?action=compare_version&device_id_server=00:26:2d:4a:2a:d4&current_version=1.0.2&module_id=2
+
+##9.2 Response result
+    1;updateServerModules;”Cập nhật các Modules";1.1.1;2016-05-27 09:46:25;http://cp.cam9.tv/module/Update_server_module/1.1.1.sh
