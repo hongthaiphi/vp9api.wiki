@@ -16,6 +16,7 @@ Chuỗi JSON kết quả thực hiện
 
     "{\"error\":\"7\",\"message\":\"Địa chỉ mac của camera đã tồn tại\"}"    
 
+
 #2. Load type camera
 
 ##2.1 Request URL
@@ -33,6 +34,7 @@ Dấu chấm phẩy (;) phân cách các loại camera, dấu hai chấm (:) ph�
 2. Dữ liệu thứ hai là mã của camera
 3. Dữ liệu thứ ba là độ phân giải tối đa
 
+
 #3. Tìm tất cả các camera thuộc server
 Client sẽ gửi lên một địa chỉ mac của server, API sẽ trả về tất cả các camera thuộc server đó. Trường hợp này sử dụng khi reset đầu thu.
 
@@ -44,6 +46,7 @@ Client sẽ gửi lên một địa chỉ mac của server, API sẽ trả về 
     1010148;10.10.14.8;rtsp://10.10.14.8:554/user=admin&password=&channel=1&stream=1.sdp?;rtsp://10.10.14.8:554/user=admin&password=&channel=1&stream=0.sdp?;1920x1080
 
 Mỗi bản ghi cách nhau bởi kí tự xuống dòng "\n", mỗi trường dữ liệu trong bản ghi cách nhau bởi dấu chấm phẩy (;)
+
 
 #4. Cập nhật khi có camera mới gắn vào server
 
@@ -57,6 +60,7 @@ Khi client có một camera mới cắm vào server, server sẽ phát hiện ra
     Tren server khong ton tai camera=mac_addrr2
 Server trả về kết quả insert với mỗi địa chỉ mac gửi lên.
 
+
 #5 Số camera chịu tải tối đa của server
 
 Tùy vào cấu hình của đầu thu và người quản trị config thông tin xem đầu thu đó có thể chịu tải được bao nhiêu camera trên cms, khi client request lấy số lượng max camera của đầu thu đó, API trả về số lượng camera mà đầu thu đó có thể chịu tải.
@@ -67,6 +71,7 @@ Tùy vào cấu hình của đầu thu và người quản trị config thông t
 ##5.2 Response result
     1
 
+
 #6. Insert server vào site ROOT (site_id=1)
 
 ##6.1 Request URL
@@ -74,6 +79,7 @@ Tùy vào cấu hình của đầu thu và người quản trị config thông t
 
 ##6.2 Response result
     "{\"error\":\"16\",\"message\":\"Đã tồn tại dinh danh may chu: 10.10.98.983\"}"
+
 
 #7. Cập nhật phiên bản cho module
 Cập nhật phiên bản các module cho các server của khách hàng, các quá trinh đều chạy tự động.
@@ -90,6 +96,7 @@ Các bản ghi phân tách bằng dấu xuống dòng "\n". Dữ liệu trong c�
 
     module_id;Tên module;Mô tả;version;lastupdate;path_file2
 
+
 #8. Update server module
 
 ##8.1 Request URL
@@ -97,6 +104,7 @@ Các bản ghi phân tách bằng dấu xuống dòng "\n". Dữ liệu trong c�
 
 ##8.2 Response result
     1.2.4;module_upload/1/1.2.4.ppt
+
 
 #9. API trả về thông tin phiên bản của các Modules
 
